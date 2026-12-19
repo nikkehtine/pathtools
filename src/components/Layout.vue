@@ -40,6 +40,7 @@ import HelloWorld from "@/components/HelloWorld.vue";
     display: flex;
     gap: 2px;
 }
+
 .tabs-list {
     position: relative;
     width: 130px;
@@ -50,23 +51,27 @@ import HelloWorld from "@/components/HelloWorld.vue";
     padding: 4px 6px;
     border-inline-end: 1px solid var(--border);
 }
+
 .tabs-trigger {
-    position: relative;
-    padding: 2px 4px;
+    padding: 0.5rem 1rem;
     border: 0;
-    border-radius: 4px;
+    border-radius: var(--corners);
     background-color: var(--border);
+    text-align: left;
     user-select: none;
 
     &[data-state="inactive"]:hover {
         background-color: var(--accent-bg);
+        color: var(--accent-border);
         cursor: pointer;
     }
+
     &[data-state="active"] {
         background-color: var(--accent-bg);
-        color: var(--text-h);
+        color: var(--accent);
     }
 }
+
 .tabs-indicator {
     position: absolute;
     left: 6px;
@@ -74,13 +79,15 @@ import HelloWorld from "@/components/HelloWorld.vue";
     height: var(--reka-tabs-indicator-size);
     width: 2px;
     transform: translateY(var(--reka-tabs-indicator-position));
-    border-radius: 999px;
+    transition-property: transform;
+    transition-duration: 300ms;
     z-index: -1;
 
     & .tabs-indicator-content {
         background-color: var(--accent);
         width: 100%;
         height: 100%;
+        border-radius: 99px;
     }
 }
 </style>

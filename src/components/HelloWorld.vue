@@ -65,4 +65,25 @@ const count = ref(0);
             rotateY(39deg) scale(0.8);
     }
 }
+
+.counter {
+    font-family: var(--mono);
+    font-size: 16px;
+    display: inline-flex;
+    padding: 5px 10px;
+    border-radius: 5px;
+    color: var(--accent);
+    background: var(--accent-bg);
+    border: 2px solid transparent;
+    transition: border-color 0.3s;
+    margin-bottom: 24px;
+
+    &:hover {
+        border-color: var(--accent-border);
+    }
+    &:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+    }
+}
 </style>
